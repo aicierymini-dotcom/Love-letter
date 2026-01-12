@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffc0cb, #ff9a9e);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+/* Envelope Container */
+.container {
+    position: relative;
+    width: 280px;
+    height: 190px;
+    cursor: pointer;
+}
+
+/* Envelope */
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #e63946;
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ef476f;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+}
+
+/* Heart Seal */
+.heart {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background: #ffccd5;
+    transform: rotate(45deg);
+    top: 75px;
+    left: calc(50% - 18px);
+    z-index: 5;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background: #ffccd5;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -18px;
+}
+
+.heart::after {
+    left: -18px;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    width: 240px;
+    height: 150px;
+    background: white;
+    top: 200px;
+    left: 20px;
+    padding: 14px;
+    border-radius: 6px;
+    text-align: center;
+    transition: 0.9s ease;
+    z-index: 1;
+}
+
+.container.open .letter {
+    top: -160px;
+}
+
+.letter h3 {
+    color: #e63946;
+    margin: 8px 0;
+}
+
+.letter p {
+    font-size: 13px;
+    color: #444;
+}
+
+/* Hint */
+.hint {
+    position: absolute;
+    bottom: -45px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+}
+
+/* Floating Hearts */
+.floating-heart {
+    position: absolute;
+    bottom: -20px;
+    color: #ff4d6d;
+    font-size: 18px;
+    animation: floatUp 4s linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-600px) scale(1.6);
+        opacity: 0;
+    }
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+    .container {
+        transform: scale(0.9);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" onclick="toggleLetter()">
+    <div class="envelope"></div>
+    <div class="heart"></div>
+
+    <div class="letter">
+        <h3>My Love 💕</h3>
+        <p>
+            To my lover,
+
+Time passed by, but my love for you never changes. I always feel like this is the best time of my life because I have you. 3 years and 5 months ago, we were just a simple block mate na madalang magkwentuhan. And then the group of spice girls nabuo. And mas lalong nagkalapit pa kita sa isa't isa. Yun nga lumipas ang ilang months mas lumalim ang pagkakaibigan natin. Exactly 3yrs and 3 months we started talking like more than friends. The feelings are building up like this is not the same as usual friendship. I cant stop thinking about you, as in never, i said dati na hmmp di man mag wowork kasi u're straight and mas lamang ang boylets mo. Even though ganon iniisip ko still masakit. Masakit pa rin na isipin na I'll never ever say na "akin ka". Until now di pa rin ako makapaniwala na after those thoughts magbabago ang lahat hahaha exactly this day january 13 2am (3 yrs ago). I have the courage and walang alinlangan na masasabi ko na ang "sakuya ka lang" na dai ga overthink na mapapaduman ka sa iba (dati an). I have patunay na you're mine na kasi this day naging tayo (january 13, 2023) . And now 3yrs na tayo and im still saying those words, i am still repeating those words, na never ako masawa na sabihon na sakuya ka as long as haon ka lang sakuya. 
+
+Sa 3 yrs ta masasabi ko na iba uni. Iba ang experience na namatian ko saimo HAHA so mga dapat baga na dai pa man ma experience na experience ko na. Baka nga mas naga rarom pa an pag padaba ta dahil duman? Pero maski man gayod dai, ang love ko saimo dai mam mabago in a bad way mas lalo man gilayun mararom, pipilion ko pa rin ikaw araw araw na ika sana an gusto ko makaiba (habang buhay). Ikaw ang nag fill sa mga gap sakuya na dai ko aram na ikaw man sana an makakapag puno kato. Thank you because i have you. 
+
+Hmm maski iba na ang path na tiga tahak ta ngunyan sana pilion ta man gilayun maguli sa kada saro. Aram ko may nagbago igwa yan pirming naga bago kahit konti pero still choose one another. Ika ta ika man sana ang uulian ko, wara na iba. Padabaon taykang maray.
+
+Again, Happy 3rd Anniversary, Josue ko :)) padaba, tiga padaba, and papadabaon taka pang maray babi. 
+
+Ur future,
+Francine
+
+💖
+        </p>
+        <p>Forever yours 💌</p>
+    </div>
+
+    <div class="hint">Tap the envelope 💗</div>
+</div>
+
+<!-- MUSIC -->
+<audio id="loveMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let opened = false;
+const music = document.getElementById("loveMusic");
+
+function toggleLetter() {
+    const container = document.querySelector(".container");
+    opened = !opened;
+    container.classList.toggle("open");
+
+    if (opened) {
+        fadeInMusic();
+        startHearts();
+    } else {
+        music.pause();
+        music.currentTime = 0;
+    }
+}
+
+/* Fade-in music */
+function fadeInMusic() {
+    music.volume = 0;
+    music.play();
+    let volume = 0;
+    const fade = setInterval(() => {
+        if (volume < 1) {
+            volume += 0.05;
+            music.volume = volume;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+}
+
+/* Floating hearts */
+function startHearts() {
+    for (let i = 0; i < 15; i++) {
+        createHeart();
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
